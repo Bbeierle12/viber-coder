@@ -1,0 +1,22 @@
+{
+  "name": "viber-coder",
+  "version": "1.0.0",
+  "description": "Interactive code visualization dashboard with Claude Code CLI integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "claude",
+    "code",
+    "visualization",
+    "dashboard",
+    "ai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
