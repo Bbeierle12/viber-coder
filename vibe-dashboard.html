@@ -134,6 +134,85 @@
             border-radius: 4px;
         }
 
+        .code-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .code-tag {
+            font-size: 10px;
+            color: #61afef;
+            background: rgba(97, 175, 239, 0.15);
+            border: 1px solid rgba(97, 175, 239, 0.3);
+            padding: 2px 6px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .code-tag:hover {
+            background: rgba(97, 175, 239, 0.25);
+            border-color: rgba(97, 175, 239, 0.5);
+        }
+
+        .tag-input-container {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .tag-input-container input {
+            flex: 1;
+        }
+
+        .tag-input-container button {
+            background: rgba(88, 101, 242, 0.3);
+            border: 1px solid rgba(88, 101, 242, 0.5);
+            color: #5865f2;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tag-input-container button:hover {
+            background: rgba(88, 101, 242, 0.4);
+        }
+
+        .tags-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 5px;
+            min-height: 25px;
+        }
+
+        .tags-display .tag-item {
+            font-size: 11px;
+            color: #61afef;
+            background: rgba(97, 175, 239, 0.2);
+            border: 1px solid rgba(97, 175, 239, 0.3);
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tags-display .tag-item .remove-tag {
+            cursor: pointer;
+            color: #ed64a6;
+            font-weight: bold;
+        }
+
+        .tags-display .tag-item .remove-tag:hover {
+            color: #ff4081;
+        }
+
         .code-content {
             font-family: 'Courier New', monospace;
             font-size: 13px;
@@ -169,10 +248,121 @@
             border-radius: 12px;
             padding: 15px;
             display: flex;
+            flex-direction: column;
             gap: 10px;
             backdrop-filter: blur(10px);
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
             z-index: 1000;
+            max-width: 300px;
+        }
+
+        .toolbar-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 5px;
+            width: 100%;
+        }
+
+        .search-container input {
+            flex: 1;
+            background: rgba(10, 14, 39, 0.6);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .search-container input:focus {
+            border-color: rgba(88, 101, 242, 0.6);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            color: #5865f2;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: rgba(88, 101, 242, 0.3);
+        }
+
+        .filter-btn.active {
+            background: rgba(88, 101, 242, 0.5);
+            border-color: rgba(88, 101, 242, 0.7);
+        }
+
+        .workspace-selector {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(30, 35, 60, 0.95);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            min-width: 200px;
+        }
+
+        .workspace-selector select {
+            width: 100%;
+            background: rgba(10, 14, 39, 0.6);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .workspace-selector button {
+            width: 100%;
+            background: linear-gradient(135deg, #5865f2 0%, #4752c4 100%);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 5px;
+        }
+
+        .workspace-selector button:hover {
+            transform: translateY(-2px);
+        }
+
+        .workspace-label {
+            font-size: 11px;
+            color: #5865f2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: bold;
         }
 
         .toolbar button {
@@ -583,13 +773,477 @@
                 opacity: 1;
             }
         }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(30, 35, 60, 0.98) 0%, rgba(20, 25, 45, 0.98) 100%);
+            border-right: 1px solid rgba(88, 101, 242, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 5px 0 30px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease-in-out;
+            overflow: hidden;
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(88, 101, 242, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: #5865f2;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .sidebar-toggle {
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid rgba(88, 101, 242, 0.4);
+            color: #5865f2;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(88, 101, 242, 0.3);
+            border-color: rgba(88, 101, 242, 0.6);
+        }
+
+        .sidebar-open-btn {
+            position: fixed;
+            left: 20px;
+            top: 20px;
+            background: linear-gradient(135deg, rgba(30, 35, 60, 0.98) 0%, rgba(20, 25, 45, 0.98) 100%);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            color: #5865f2;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            transition: all 0.3s;
+        }
+
+        .sidebar-open-btn:hover {
+            background: linear-gradient(135deg, rgba(40, 45, 70, 0.98) 0%, rgba(30, 35, 55, 0.98) 100%);
+            border-color: rgba(88, 101, 242, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .sidebar-section {
+            border-bottom: 1px solid rgba(88, 101, 242, 0.2);
+            flex-shrink: 0;
+        }
+
+        .sidebar-section-header {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+            user-select: none;
+        }
+
+        .sidebar-section-header:hover {
+            background: rgba(88, 101, 242, 0.1);
+        }
+
+        .section-icon {
+            font-size: 18px;
+        }
+
+        .section-title {
+            flex: 1;
+            font-size: 13px;
+            font-weight: bold;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-toggle {
+            font-size: 10px;
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .sidebar-section.collapsed .section-toggle {
+            transform: rotate(-90deg);
+        }
+
+        .sidebar-section-content {
+            max-height: 400px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            transition: max-height 0.3s ease-out, opacity 0.3s;
+        }
+
+        .sidebar-section.collapsed .sidebar-section-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-section-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar-section-content::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-section-content::-webkit-scrollbar-thumb {
+            background: rgba(88, 101, 242, 0.4);
+            border-radius: 3px;
+        }
+
+        .sidebar-section-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(88, 101, 242, 0.6);
+        }
+
+        .sidebar-btn {
+            width: calc(100% - 40px);
+            margin: 10px 20px;
+            padding: 10px;
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid rgba(88, 101, 242, 0.4);
+            color: #5865f2;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .sidebar-btn:hover {
+            background: rgba(88, 101, 242, 0.3);
+            border-color: rgba(88, 101, 242, 0.6);
+            transform: translateY(-1px);
+        }
+
+        /* Chat History Items */
+        .chat-history-list {
+            padding: 10px;
+        }
+
+        .chat-history-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(10, 14, 39, 0.4);
+            border: 1px solid rgba(88, 101, 242, 0.2);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chat-history-item:hover {
+            background: rgba(10, 14, 39, 0.6);
+            border-color: rgba(88, 101, 242, 0.4);
+            transform: translateX(4px);
+        }
+
+        .chat-history-item.user {
+            border-left: 3px solid #5865f2;
+        }
+
+        .chat-history-item.assistant {
+            border-left: 3px solid #ed64a6;
+        }
+
+        .chat-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .chat-item-role {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chat-history-item.user .chat-item-role {
+            color: #5865f2;
+        }
+
+        .chat-history-item.assistant .chat-item-role {
+            color: #ed64a6;
+        }
+
+        .chat-item-time {
+            font-size: 10px;
+            color: #666;
+        }
+
+        .chat-item-preview {
+            font-size: 12px;
+            color: #a0a0a0;
+            line-height: 1.4;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        /* Workspace Items */
+        .workspaces-list {
+            padding: 10px;
+        }
+
+        .workspace-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(10, 14, 39, 0.4);
+            border: 1px solid rgba(88, 101, 242, 0.2);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .workspace-item:hover {
+            background: rgba(10, 14, 39, 0.6);
+            border-color: rgba(88, 101, 242, 0.4);
+            transform: translateX(4px);
+        }
+
+        .workspace-item.active {
+            background: rgba(88, 101, 242, 0.2);
+            border-color: rgba(88, 101, 242, 0.5);
+        }
+
+        .workspace-icon {
+            font-size: 16px;
+        }
+
+        .workspace-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .workspace-name {
+            font-size: 13px;
+            color: #e0e0e0;
+            font-weight: bold;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .workspace-meta {
+            font-size: 10px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .workspace-actions {
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .workspace-item:hover .workspace-actions {
+            opacity: 1;
+        }
+
+        .workspace-action-btn {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 4px;
+            transition: color 0.3s;
+        }
+
+        .workspace-action-btn:hover {
+            color: #5865f2;
+        }
+
+        /* Recent Blocks */
+        .recent-blocks-list {
+            padding: 10px;
+        }
+
+        .recent-block-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(10, 14, 39, 0.4);
+            border: 1px solid rgba(88, 101, 242, 0.2);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .recent-block-item:hover {
+            background: rgba(10, 14, 39, 0.6);
+            border-color: rgba(88, 101, 242, 0.4);
+            transform: translateX(4px);
+        }
+
+        .recent-block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .recent-block-title {
+            font-size: 12px;
+            color: #e0e0e0;
+            font-weight: bold;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+        }
+
+        .recent-block-lang {
+            font-size: 10px;
+            color: #ed64a6;
+            background: rgba(237, 100, 166, 0.2);
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .recent-block-preview {
+            font-size: 11px;
+            color: #666;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Adjust workspace selector for sidebar */
+        .workspace-selector {
+            left: 320px;
+        }
+
+        .sidebar.hidden ~ .workspace-selector {
+            left: 20px;
+        }
+
+        /* Empty state */
+        .sidebar-empty {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
     </style>
 </head>
 <body>
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-logo">Vibe Coder</h2>
+            <button class="sidebar-toggle" onclick="toggleSidebar()">
+                <span id="sidebar-toggle-icon">◀</span>
+            </button>
+        </div>
+
+        <!-- Chat History Section -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-header" onclick="toggleSection('chat-history')">
+                <span class="section-icon">💬</span>
+                <span class="section-title">Chat History</span>
+                <span class="section-toggle">▼</span>
+            </div>
+            <div class="sidebar-section-content" id="chat-history-content">
+                <div id="chat-history-list" class="chat-history-list">
+                    <!-- Chat items will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Workspaces Section -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-header" onclick="toggleSection('workspaces')">
+                <span class="section-icon">📁</span>
+                <span class="section-title">Projects</span>
+                <span class="section-toggle">▼</span>
+            </div>
+            <div class="sidebar-section-content" id="workspaces-content">
+                <button class="sidebar-btn" onclick="createNewWorkspace()">+ New Workspace</button>
+                <div id="workspaces-list" class="workspaces-list">
+                    <!-- Workspace items will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Blocks Section -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-header" onclick="toggleSection('recent-blocks')">
+                <span class="section-icon">🕐</span>
+                <span class="section-title">Recent Blocks</span>
+                <span class="section-toggle">▼</span>
+            </div>
+            <div class="sidebar-section-content" id="recent-blocks-content">
+                <div id="recent-blocks-list" class="recent-blocks-list">
+                    <!-- Recent blocks will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle Button (when sidebar is hidden) -->
+    <button id="sidebar-open-btn" class="sidebar-open-btn" onclick="toggleSidebar()" style="display: none;">
+        ☰
+    </button>
+
     <div id="canvas-container">
         <div class="grid-dots"></div>
         <div class="floating-particles" id="particles"></div>
         <div id="canvas"></div>
+    </div>
+
+    <div class="workspace-selector">
+        <div class="workspace-label">Workspace</div>
+        <select id="workspace-select" onchange="switchWorkspace(parseInt(this.value))">
+        </select>
+        <button onclick="createNewWorkspace()">+ New Workspace</button>
+        <button onclick="renameWorkspace()">Rename</button>
+        <button onclick="deleteWorkspace()">Delete</button>
     </div>
 
     <div class="chat-input-bar">
@@ -611,10 +1265,24 @@
     </div>
 
     <div class="toolbar">
-        <button onclick="addCodeBlock()">+ Add Block</button>
-        <button onclick="resetView()">Reset View</button>
-        <button onclick="zoomIn()">Zoom In</button>
-        <button onclick="zoomOut()">Zoom Out</button>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search blocks..." oninput="handleSearch()" />
+            <button onclick="clearSearch()">✕</button>
+        </div>
+        <div class="filter-buttons" id="language-filters"></div>
+        <div class="toolbar-row">
+            <button onclick="addCodeBlock()">+ Add Block</button>
+            <button onclick="resetView()">Reset View</button>
+        </div>
+        <div class="toolbar-row">
+            <button onclick="zoomIn()">Zoom In</button>
+            <button onclick="zoomOut()">Zoom Out</button>
+        </div>
+        <div class="toolbar-row">
+            <button onclick="exportData()">Export</button>
+            <button onclick="importData()">Import</button>
+            <button onclick="clearLocalStorage()">Clear All</button>
+        </div>
     </div>
 
     <div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
@@ -643,6 +1311,14 @@
             <label>Code</label>
             <textarea id="block-code" placeholder="Enter your code here..."></textarea>
         </div>
+        <div class="form-group">
+            <label>Tags (press Enter or click Add)</label>
+            <div class="tag-input-container">
+                <input type="text" id="block-tags-input" placeholder="Add tags..." onkeypress="handleTagKeyPress(event)">
+                <button onclick="addTagToBlock()">Add Tag</button>
+            </div>
+            <div class="tags-display" id="tags-display"></div>
+        </div>
         <div class="form-actions">
             <button class="btn-primary" onclick="saveCodeBlock()">Add to Canvas</button>
             <button class="btn-secondary" onclick="closeModal()">Cancel</button>
@@ -666,6 +1342,198 @@
         let focusedBlock = null;
         let focusedBlockElement = null;
 
+        // Chat functionality variables (declared early)
+        let conversationHistory = [];
+        let isProcessing = false;
+        let chatBlockCounter = 0;
+        let nextChatY = 100;
+        let nextChatX = 900;
+
+        // Tags for new block being created
+        let currentBlockTags = [];
+
+        // Search and filter state
+        let searchQuery = '';
+        let activeLanguageFilter = null;
+        let activeTagFilter = null;
+
+        // Workspace management
+        let workspaces = [];
+        let currentWorkspaceId = 0;
+
+        // Sidebar state
+        let sidebarVisible = true;
+        let collapsedSections = {};
+
+        // Local Storage Management
+        const STORAGE_KEYS = {
+            CODE_BLOCKS: 'vibeCoder_codeBlocks',
+            BLOCK_COUNTER: 'vibeCoder_blockIdCounter',
+            CHAT_HISTORY: 'vibeCoder_conversationHistory',
+            CHAT_COUNTER: 'vibeCoder_chatBlockCounter',
+            CHAT_POSITION: 'vibeCoder_chatPosition',
+            CANVAS_STATE: 'vibeCoder_canvasState',
+            WORKSPACES: 'vibeCoder_workspaces',
+            CURRENT_WORKSPACE: 'vibeCoder_currentWorkspace'
+        };
+
+        function saveToLocalStorage() {
+            try {
+                // Save current workspace data
+                const currentWorkspace = workspaces.find(w => w.id === currentWorkspaceId);
+                if (currentWorkspace) {
+                    currentWorkspace.codeBlocks = codeBlocks;
+                    currentWorkspace.conversationHistory = conversationHistory;
+                    currentWorkspace.canvasState = { scale, panX, panY };
+                    currentWorkspace.chatPosition = { x: nextChatX, y: nextChatY };
+                }
+
+                localStorage.setItem(STORAGE_KEYS.CODE_BLOCKS, JSON.stringify(codeBlocks));
+                localStorage.setItem(STORAGE_KEYS.BLOCK_COUNTER, blockIdCounter.toString());
+                localStorage.setItem(STORAGE_KEYS.CHAT_HISTORY, JSON.stringify(conversationHistory));
+                localStorage.setItem(STORAGE_KEYS.CHAT_COUNTER, chatBlockCounter.toString());
+                localStorage.setItem(STORAGE_KEYS.CHAT_POSITION, JSON.stringify({ x: nextChatX, y: nextChatY }));
+                localStorage.setItem(STORAGE_KEYS.CANVAS_STATE, JSON.stringify({ scale, panX, panY }));
+                localStorage.setItem(STORAGE_KEYS.WORKSPACES, JSON.stringify(workspaces));
+                localStorage.setItem(STORAGE_KEYS.CURRENT_WORKSPACE, currentWorkspaceId.toString());
+            } catch (error) {
+                console.error('Error saving to localStorage:', error);
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const savedWorkspaces = localStorage.getItem(STORAGE_KEYS.WORKSPACES);
+                const savedCurrentWorkspace = localStorage.getItem(STORAGE_KEYS.CURRENT_WORKSPACE);
+                const savedCodeBlocks = localStorage.getItem(STORAGE_KEYS.CODE_BLOCKS);
+                const savedBlockCounter = localStorage.getItem(STORAGE_KEYS.BLOCK_COUNTER);
+                const savedChatHistory = localStorage.getItem(STORAGE_KEYS.CHAT_HISTORY);
+                const savedChatCounter = localStorage.getItem(STORAGE_KEYS.CHAT_COUNTER);
+                const savedChatPosition = localStorage.getItem(STORAGE_KEYS.CHAT_POSITION);
+                const savedCanvasState = localStorage.getItem(STORAGE_KEYS.CANVAS_STATE);
+
+                // Load workspaces
+                if (savedWorkspaces) {
+                    workspaces = JSON.parse(savedWorkspaces);
+                }
+                if (savedCurrentWorkspace) {
+                    currentWorkspaceId = parseInt(savedCurrentWorkspace);
+                }
+
+                // Initialize default workspace if none exist
+                if (workspaces.length === 0) {
+                    workspaces.push({
+                        id: 0,
+                        name: 'Default Workspace',
+                        codeBlocks: [],
+                        conversationHistory: [],
+                        canvasState: { scale: 1, panX: 0, panY: 0 },
+                        chatPosition: { x: 900, y: 100 }
+                    });
+                }
+
+                if (savedCodeBlocks) {
+                    codeBlocks = JSON.parse(savedCodeBlocks);
+                }
+                if (savedBlockCounter) {
+                    blockIdCounter = parseInt(savedBlockCounter);
+                }
+                if (savedChatHistory) {
+                    conversationHistory = JSON.parse(savedChatHistory);
+                }
+                if (savedChatCounter) {
+                    chatBlockCounter = parseInt(savedChatCounter);
+                }
+                if (savedChatPosition) {
+                    const pos = JSON.parse(savedChatPosition);
+                    nextChatX = pos.x;
+                    nextChatY = pos.y;
+                }
+                if (savedCanvasState) {
+                    const canvasState = JSON.parse(savedCanvasState);
+                    scale = canvasState.scale;
+                    panX = canvasState.panX;
+                    panY = canvasState.panY;
+                    updateTransform();
+                }
+
+                return savedCodeBlocks !== null;
+            } catch (error) {
+                console.error('Error loading from localStorage:', error);
+                return false;
+            }
+        }
+
+        function clearLocalStorage() {
+            if (confirm('Are you sure you want to clear all saved data? This cannot be undone.')) {
+                Object.values(STORAGE_KEYS).forEach(key => localStorage.removeItem(key));
+                location.reload();
+            }
+        }
+
+        function exportData() {
+            const exportData = {
+                codeBlocks,
+                conversationHistory,
+                blockIdCounter,
+                chatBlockCounter,
+                chatPosition: { x: nextChatX, y: nextChatY },
+                canvasState: { scale, panX, panY },
+                exportDate: new Date().toISOString()
+            };
+
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `vibe-dashboard-export-${Date.now()}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'application/json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const importedData = JSON.parse(event.target.result);
+
+                        if (importedData.codeBlocks) codeBlocks = importedData.codeBlocks;
+                        if (importedData.conversationHistory) conversationHistory = importedData.conversationHistory;
+                        if (importedData.blockIdCounter) blockIdCounter = importedData.blockIdCounter;
+                        if (importedData.chatBlockCounter) chatBlockCounter = importedData.chatBlockCounter;
+                        if (importedData.chatPosition) {
+                            nextChatX = importedData.chatPosition.x;
+                            nextChatY = importedData.chatPosition.y;
+                        }
+                        if (importedData.canvasState) {
+                            scale = importedData.canvasState.scale;
+                            panX = importedData.canvasState.panX;
+                            panY = importedData.canvasState.panY;
+                            updateTransform();
+                        }
+
+                        saveToLocalStorage();
+                        renderAllBlocks();
+                        renderChatHistory();
+                        alert('Data imported successfully!');
+                    } catch (error) {
+                        console.error('Error importing data:', error);
+                        alert('Error importing data. Please check the file format.');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
         // Initialize with some sample blocks
         function initializeSampleBlocks() {
             codeBlocks.push({
@@ -682,7 +1550,9 @@
     } catch (error) {
         console.error('Error:', error);
     }
-}`
+}`,
+                tags: ['async', 'api', 'javascript'],
+                createdAt: new Date().toISOString()
             });
 
             codeBlocks.push({
@@ -696,7 +1566,9 @@
     return sum(filtered) / len(filtered)
 
 # Calculate average of positive values
-result = process_data([1, -2, 3, 4, -5])`
+result = process_data([1, -2, 3, 4, -5])`,
+                tags: ['python', 'data', 'filter'],
+                createdAt: new Date().toISOString()
             });
 
             codeBlocks.push({
@@ -711,10 +1583,117 @@ result = process_data([1, -2, 3, 4, -5])`
 
     render(position);
     requestAnimationFrame(animate);
-}`
+}`,
+                tags: ['animation', 'javascript', 'graphics'],
+                createdAt: new Date().toISOString()
             });
 
             renderAllBlocks();
+        }
+
+        function filterByTag(tag) {
+            activeTagFilter = tag;
+            activeLanguageFilter = null;
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            updateLanguageFilters();
+            renderFilteredBlocks();
+        }
+
+        function filterByLanguage(language) {
+            if (activeLanguageFilter === language) {
+                activeLanguageFilter = null;
+            } else {
+                activeLanguageFilter = language;
+            }
+            activeTagFilter = null;
+            updateLanguageFilters();
+            renderFilteredBlocks();
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('search-input').value.toLowerCase();
+            activeLanguageFilter = null;
+            activeTagFilter = null;
+            updateLanguageFilters();
+            renderFilteredBlocks();
+        }
+
+        function clearSearch() {
+            searchQuery = '';
+            activeLanguageFilter = null;
+            activeTagFilter = null;
+            document.getElementById('search-input').value = '';
+            updateLanguageFilters();
+            renderFilteredBlocks();
+        }
+
+        function matchesFilter(block) {
+            // Ensure backward compatibility
+            if (!block.tags) block.tags = [];
+
+            // Check search query
+            if (searchQuery) {
+                const searchLower = searchQuery;
+                const titleMatch = block.title.toLowerCase().includes(searchLower);
+                const codeMatch = block.code.toLowerCase().includes(searchLower);
+                const tagMatch = block.tags.some(tag => tag.includes(searchLower));
+                const langMatch = block.language.toLowerCase().includes(searchLower);
+
+                if (!titleMatch && !codeMatch && !tagMatch && !langMatch) {
+                    return false;
+                }
+            }
+
+            // Check language filter
+            if (activeLanguageFilter && block.language !== activeLanguageFilter) {
+                return false;
+            }
+
+            // Check tag filter
+            if (activeTagFilter && !block.tags.includes(activeTagFilter)) {
+                return false;
+            }
+
+            return true;
+        }
+
+        function renderFilteredBlocks() {
+            const codeBlockElements = canvas.querySelectorAll('.code-block');
+            codeBlockElements.forEach(el => el.remove());
+
+            const filteredBlocks = codeBlocks.filter(matchesFilter);
+
+            filteredBlocks.forEach(block => {
+                const blockEl = createCodeBlockElement(block);
+                canvas.appendChild(blockEl);
+            });
+
+            // Show message if no results
+            if (filteredBlocks.length === 0 && codeBlocks.length > 0) {
+                const noResults = document.createElement('div');
+                noResults.style.cssText = `
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    color: #666;
+                    font-size: 18px;
+                    text-align: center;
+                `;
+                noResults.innerHTML = 'No blocks match your filters<br><small style="font-size: 14px;">Try adjusting your search or filters</small>';
+                canvas.appendChild(noResults);
+            }
+        }
+
+        function updateLanguageFilters() {
+            const languages = [...new Set(codeBlocks.map(b => b.language))];
+            const filtersContainer = document.getElementById('language-filters');
+
+            filtersContainer.innerHTML = languages.map(lang => {
+                const activeClass = activeLanguageFilter === lang ? 'active' : '';
+                return `<button class="filter-btn ${activeClass}" onclick="filterByLanguage('${lang}')">${lang}</button>`;
+            }).join('');
         }
 
         function renderAllBlocks() {
@@ -723,6 +1702,287 @@ result = process_data([1, -2, 3, 4, -5])`
                 const blockEl = createCodeBlockElement(block);
                 canvas.appendChild(blockEl);
             });
+        }
+
+        // Workspace Management
+        function updateWorkspaceSelector() {
+            const select = document.getElementById('workspace-select');
+            select.innerHTML = workspaces.map(ws =>
+                `<option value="${ws.id}" ${ws.id === currentWorkspaceId ? 'selected' : ''}>${ws.name}</option>`
+            ).join('');
+        }
+
+        function switchWorkspace(workspaceId) {
+            // Save current workspace state
+            saveToLocalStorage();
+
+            // Find and load new workspace
+            const workspace = workspaces.find(w => w.id === workspaceId);
+            if (!workspace) return;
+
+            currentWorkspaceId = workspaceId;
+
+            // Load workspace data
+            codeBlocks = workspace.codeBlocks || [];
+            conversationHistory = workspace.conversationHistory || [];
+
+            if (workspace.canvasState) {
+                scale = workspace.canvasState.scale;
+                panX = workspace.canvasState.panX;
+                panY = workspace.canvasState.panY;
+                updateTransform();
+            }
+
+            if (workspace.chatPosition) {
+                nextChatX = workspace.chatPosition.x;
+                nextChatY = workspace.chatPosition.y;
+            }
+
+            // Clear and re-render
+            clearSearch();
+            renderAllBlocks();
+            renderChatHistory();
+            updateLanguageFilters();
+            updateAllSidebarSections();
+            saveToLocalStorage();
+        }
+
+        function createNewWorkspace() {
+            const name = prompt('Enter workspace name:', `Workspace ${workspaces.length + 1}`);
+            if (!name) return;
+
+            const newId = Math.max(...workspaces.map(w => w.id), 0) + 1;
+            const newWorkspace = {
+                id: newId,
+                name: name,
+                codeBlocks: [],
+                conversationHistory: [],
+                canvasState: { scale: 1, panX: 0, panY: 0 },
+                chatPosition: { x: 900, y: 100 }
+            };
+
+            workspaces.push(newWorkspace);
+            updateWorkspaceSelector();
+            switchWorkspace(newId);
+        }
+
+        function renameWorkspace() {
+            const workspace = workspaces.find(w => w.id === currentWorkspaceId);
+            if (!workspace) return;
+
+            const newName = prompt('Enter new workspace name:', workspace.name);
+            if (!newName) return;
+
+            workspace.name = newName;
+            updateWorkspaceSelector();
+            saveToLocalStorage();
+        }
+
+        function deleteWorkspace() {
+            if (workspaces.length <= 1) {
+                alert('Cannot delete the last workspace!');
+                return;
+            }
+
+            const workspace = workspaces.find(w => w.id === currentWorkspaceId);
+            if (!workspace) return;
+
+            if (!confirm(`Are you sure you want to delete "${workspace.name}"? This cannot be undone.`)) {
+                return;
+            }
+
+            // Remove workspace
+            workspaces = workspaces.filter(w => w.id !== currentWorkspaceId);
+
+            // Switch to first available workspace
+            switchWorkspace(workspaces[0].id);
+            updateWorkspaceSelector();
+        }
+
+        // Sidebar Functions
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const openBtn = document.getElementById('sidebar-open-btn');
+            const toggleIcon = document.getElementById('sidebar-toggle-icon');
+
+            sidebarVisible = !sidebarVisible;
+
+            if (sidebarVisible) {
+                sidebar.classList.remove('hidden');
+                openBtn.style.display = 'none';
+                toggleIcon.textContent = '◀';
+            } else {
+                sidebar.classList.add('hidden');
+                openBtn.style.display = 'flex';
+                toggleIcon.textContent = '▶';
+            }
+
+            saveToLocalStorage();
+        }
+
+        function toggleSection(sectionName) {
+            const section = document.querySelector(`#${sectionName}-content`).parentElement;
+            const isCollapsed = section.classList.contains('collapsed');
+
+            if (isCollapsed) {
+                section.classList.remove('collapsed');
+                collapsedSections[sectionName] = false;
+            } else {
+                section.classList.add('collapsed');
+                collapsedSections[sectionName] = true;
+            }
+
+            saveToLocalStorage();
+        }
+
+        function updateChatHistory() {
+            const chatList = document.getElementById('chat-history-list');
+
+            if (conversationHistory.length === 0) {
+                chatList.innerHTML = '<div class="sidebar-empty">No chat history yet</div>';
+                return;
+            }
+
+            chatList.innerHTML = conversationHistory.slice(-20).reverse().map((msg, index) => {
+                const actualIndex = conversationHistory.length - 1 - index;
+                const preview = msg.content.substring(0, 80);
+                const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                return `
+                    <div class="chat-history-item ${msg.role}" onclick="focusChatFromHistory(${actualIndex})">
+                        <div class="chat-item-header">
+                            <span class="chat-item-role">${msg.role === 'user' ? 'You' : 'AI'}</span>
+                            <span class="chat-item-time">${time}</span>
+                        </div>
+                        <div class="chat-item-preview">${preview}${msg.content.length > 80 ? '...' : ''}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function focusChatFromHistory(index) {
+            // Find the corresponding chat block on canvas
+            const chatBlocks = canvas.querySelectorAll('.chat-block');
+            if (chatBlocks[index]) {
+                const msg = conversationHistory[index];
+                focusBlock(chatBlocks[index], msg);
+
+                // Pan to the block
+                const blockRect = chatBlocks[index].getBoundingClientRect();
+                const containerRect = container.getBoundingClientRect();
+
+                panX = containerRect.width / 2 - (parseFloat(chatBlocks[index].style.left) + blockRect.width / 2) * scale;
+                panY = containerRect.height / 2 - (parseFloat(chatBlocks[index].style.top) + blockRect.height / 2) * scale;
+                updateTransform();
+            }
+        }
+
+        function updateWorkspacesList() {
+            const workspacesList = document.getElementById('workspaces-list');
+
+            workspacesList.innerHTML = workspaces.map(ws => `
+                <div class="workspace-item ${ws.id === currentWorkspaceId ? 'active' : ''}" onclick="switchWorkspace(${ws.id})">
+                    <span class="workspace-icon">📁</span>
+                    <div class="workspace-info">
+                        <div class="workspace-name">${ws.name}</div>
+                        <div class="workspace-meta">${ws.codeBlocks?.length || 0} blocks</div>
+                    </div>
+                    <div class="workspace-actions">
+                        <button class="workspace-action-btn" onclick="event.stopPropagation(); renameWorkspaceById(${ws.id})" title="Rename">✏️</button>
+                        <button class="workspace-action-btn" onclick="event.stopPropagation(); deleteWorkspaceById(${ws.id})" title="Delete">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renameWorkspaceById(workspaceId) {
+            const workspace = workspaces.find(w => w.id === workspaceId);
+            if (!workspace) return;
+
+            const newName = prompt('Enter new workspace name:', workspace.name);
+            if (!newName) return;
+
+            workspace.name = newName;
+            updateWorkspacesList();
+            updateWorkspaceSelector();
+            saveToLocalStorage();
+        }
+
+        function deleteWorkspaceById(workspaceId) {
+            if (workspaces.length <= 1) {
+                alert('Cannot delete the last workspace!');
+                return;
+            }
+
+            const workspace = workspaces.find(w => w.id === workspaceId);
+            if (!workspace) return;
+
+            if (!confirm(`Are you sure you want to delete "${workspace.name}"? This cannot be undone.`)) {
+                return;
+            }
+
+            workspaces = workspaces.filter(w => w.id !== workspaceId);
+
+            // If deleting current workspace, switch to first available
+            if (workspaceId === currentWorkspaceId) {
+                switchWorkspace(workspaces[0].id);
+            }
+
+            updateWorkspacesList();
+            updateWorkspaceSelector();
+            saveToLocalStorage();
+        }
+
+        function updateRecentBlocks() {
+            const recentList = document.getElementById('recent-blocks-list');
+
+            if (codeBlocks.length === 0) {
+                recentList.innerHTML = '<div class="sidebar-empty">No blocks yet</div>';
+                return;
+            }
+
+            // Sort by creation date (most recent first) and take top 10
+            const recentBlocks = [...codeBlocks]
+                .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+                .slice(0, 10);
+
+            recentList.innerHTML = recentBlocks.map(block => {
+                const codePreview = block.code.split('\n')[0].substring(0, 40);
+
+                return `
+                    <div class="recent-block-item" onclick="focusBlockById(${block.id})">
+                        <div class="recent-block-header">
+                            <div class="recent-block-title">${block.title}</div>
+                            <div class="recent-block-lang">${block.language}</div>
+                        </div>
+                        <div class="recent-block-preview">${codePreview}${block.code.length > 40 ? '...' : ''}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function focusBlockById(blockId) {
+            const block = codeBlocks.find(b => b.id === blockId);
+            if (!block) return;
+
+            const blockElement = canvas.querySelector(`.code-block[data-id="${blockId}"]`);
+            if (!blockElement) return;
+
+            focusBlock(blockElement, block);
+
+            // Pan to the block
+            const blockRect = blockElement.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+
+            panX = containerRect.width / 2 - (block.x + blockRect.width / 2) * scale;
+            panY = containerRect.height / 2 - (block.y + blockRect.height / 2) * scale;
+            updateTransform();
+        }
+
+        function updateAllSidebarSections() {
+            updateChatHistory();
+            updateWorkspacesList();
+            updateRecentBlocks();
         }
 
         function createCodeBlockElement(block) {
@@ -734,17 +1994,29 @@ result = process_data([1, -2, 3, 4, -5])`
 
             const highlighted = highlightSyntax(block.code);
 
+            // Ensure tags array exists (for backward compatibility)
+            if (!block.tags) {
+                block.tags = [];
+            }
+
+            const tagsHtml = block.tags.length > 0 ? `
+                <div class="code-tags">
+                    ${block.tags.map(tag => `<span class="code-tag" onclick="filterByTag('${tag}')">#${tag}</span>`).join('')}
+                </div>
+            ` : '';
+
             div.innerHTML = `
                 <div class="code-header">
                     <div class="code-title">${block.title}</div>
                     <div class="code-lang">${block.language}</div>
                 </div>
                 <div class="code-content">${highlighted}</div>
+                ${tagsHtml}
             `;
 
             div.addEventListener('mousedown', startDragBlock);
             div.addEventListener('click', (e) => {
-                if (!draggedElement) {
+                if (!draggedElement && !e.target.classList.contains('code-tag')) {
                     e.stopPropagation();
                     focusBlock(div, block);
                 }
@@ -831,6 +2103,7 @@ result = process_data([1, -2, 3, 4, -5])`
                 if (block) {
                     block.x = parseFloat(draggedElement.style.left);
                     block.y = parseFloat(draggedElement.style.top);
+                    saveToLocalStorage();
                 }
             }
 
@@ -885,11 +2158,13 @@ result = process_data([1, -2, 3, 4, -5])`
         function zoomIn() {
             scale = Math.min(scale * 1.2, 3);
             updateTransform();
+            saveToLocalStorage();
         }
 
         function zoomOut() {
             scale = Math.max(scale / 1.2, 0.1);
             updateTransform();
+            saveToLocalStorage();
         }
 
         function resetView() {
@@ -897,6 +2172,7 @@ result = process_data([1, -2, 3, 4, -5])`
             panX = 0;
             panY = 0;
             updateTransform();
+            saveToLocalStorage();
         }
 
         function addCodeBlock() {
@@ -909,6 +2185,42 @@ result = process_data([1, -2, 3, 4, -5])`
             document.getElementById('add-block-modal').classList.remove('active');
             document.getElementById('block-title').value = '';
             document.getElementById('block-code').value = '';
+            document.getElementById('block-tags-input').value = '';
+            currentBlockTags = [];
+            document.getElementById('tags-display').innerHTML = '';
+        }
+
+        function handleTagKeyPress(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                addTagToBlock();
+            }
+        }
+
+        function addTagToBlock() {
+            const tagInput = document.getElementById('block-tags-input');
+            const tag = tagInput.value.trim().toLowerCase();
+
+            if (tag && !currentBlockTags.includes(tag)) {
+                currentBlockTags.push(tag);
+                renderTagsDisplay();
+                tagInput.value = '';
+            }
+        }
+
+        function removeTagFromBlock(tag) {
+            currentBlockTags = currentBlockTags.filter(t => t !== tag);
+            renderTagsDisplay();
+        }
+
+        function renderTagsDisplay() {
+            const tagsDisplay = document.getElementById('tags-display');
+            tagsDisplay.innerHTML = currentBlockTags.map(tag => `
+                <div class="tag-item">
+                    <span>${tag}</span>
+                    <span class="remove-tag" onclick="removeTagFromBlock('${tag}')">×</span>
+                </div>
+            `).join('');
         }
 
         function saveCodeBlock() {
@@ -927,11 +2239,16 @@ result = process_data([1, -2, 3, 4, -5])`
                 y: (window.innerHeight / 2 - panY) / scale - 100,
                 title: title,
                 language: language,
-                code: code
+                code: code,
+                tags: [...currentBlockTags],
+                createdAt: new Date().toISOString()
             };
 
             codeBlocks.push(newBlock);
+            saveToLocalStorage();
+            updateLanguageFilters();
             renderAllBlocks();
+            updateRecentBlocks();
             closeModal();
         }
 
@@ -995,21 +2312,68 @@ result = process_data([1, -2, 3, 4, -5])`
             }
         });
 
+        function renderChatHistory() {
+            // Clear existing chat blocks from canvas
+            const chatBlocks = canvas.querySelectorAll('.chat-block, .typing-block');
+            chatBlocks.forEach(block => block.remove());
+
+            // Re-render chat history
+            conversationHistory.forEach((msg, index) => {
+                addChatBlockToCanvas(msg.role, msg.content, false);
+            });
+        }
+
         // Initialize
-        initializeSampleBlocks();
+        const hasStoredData = loadFromLocalStorage();
+
+        if (!hasStoredData) {
+            // First time - initialize default workspace with sample blocks
+            workspaces = [{
+                id: 0,
+                name: 'Default Workspace',
+                codeBlocks: [],
+                conversationHistory: [],
+                canvasState: { scale: 1, panX: 0, panY: 0 },
+                chatPosition: { x: 900, y: 100 }
+            }];
+            currentWorkspaceId = 0;
+
+            initializeSampleBlocks();
+            saveToLocalStorage();
+
+            // Add welcome chat message
+            setTimeout(() => {
+                addChatBlockToCanvas('assistant', 'Hey! I\'m your AI coding assistant. Ask me anything about programming, algorithms, or any questions you have!');
+                saveToLocalStorage();
+                updateChatHistory();
+            }, 500);
+        } else {
+            // Load existing data
+            renderAllBlocks();
+            renderChatHistory();
+        }
+
+        // Initialize UI components
+        updateWorkspaceSelector();
+        updateLanguageFilters();
+        updateAllSidebarSections();
+
+        // Apply saved section collapse states
+        Object.keys(collapsedSections).forEach(sectionName => {
+            if (collapsedSections[sectionName]) {
+                const section = document.querySelector(`#${sectionName}-content`)?.parentElement;
+                if (section) {
+                    section.classList.add('collapsed');
+                }
+            }
+        });
+
         createParticles();
 
-        // Add welcome chat message
-        setTimeout(() => {
-            addChatBlockToCanvas('assistant', 'Hey! I\'m your AI coding assistant. Ask me anything about programming, algorithms, or any questions you have!');
-        }, 500);
-
-        // Chat functionality
-        let conversationHistory = [];
-        let isProcessing = false;
-        let chatBlockCounter = 0;
-        let nextChatY = 100;
-        let nextChatX = 900;
+        // Auto-save canvas state periodically
+        setInterval(() => {
+            saveToLocalStorage();
+        }, 30000); // Save every 30 seconds
 
         function handleChatKeyPress(event) {
             if (event.key === 'Enter' && !event.shiftKey) {
@@ -1095,7 +2459,7 @@ result = process_data([1, -2, 3, 4, -5])`
             }
         }
 
-        function addChatBlockToCanvas(role, content) {
+        function addChatBlockToCanvas(role, content, shouldSave = true) {
             const block = document.createElement('div');
             block.className = `chat-block ${role}`;
             block.dataset.type = 'chat';
@@ -1134,6 +2498,11 @@ result = process_data([1, -2, 3, 4, -5])`
             });
 
             canvas.appendChild(block);
+
+            if (shouldSave) {
+                saveToLocalStorage();
+                updateChatHistory();
+            }
         }
 
         function addTypingIndicatorToCanvas() {
