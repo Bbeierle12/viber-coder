@@ -1365,6 +1365,15 @@
         let sidebarVisible = true;
         let collapsedSections = {};
 
+        // XSS Prevention: HTML entity encoder for user-controlled content
+        function escapeHtml(text) {
+            if (text == null) return '';
+            const str = String(text);
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
         // Local Storage Management
         const STORAGE_KEYS = {
             CODE_BLOCKS: 'vibeCoder_codeBlocks',
@@ -1692,7 +1701,8 @@ result = process_data([1, -2, 3, 4, -5])`,
 
             filtersContainer.innerHTML = languages.map(lang => {
                 const activeClass = activeLanguageFilter === lang ? 'active' : '';
-                return `<button class="filter-btn ${activeClass}" onclick="filterByLanguage('${lang}')">${lang}</button>`;
+                const escapedLang = escapeHtml(lang).replace(/'/g, "\\'");
+                return `<button class="filter-btn ${activeClass}" onclick="filterByLanguage('${escapedLang}')">${escapeHtml(lang)}</button>`;
             }).join('');
         }
 
@@ -1708,7 +1718,7 @@ result = process_data([1, -2, 3, 4, -5])`,
         function updateWorkspaceSelector() {
             const select = document.getElementById('workspace-select');
             select.innerHTML = workspaces.map(ws =>
-                `<option value="${ws.id}" ${ws.id === currentWorkspaceId ? 'selected' : ''}>${ws.name}</option>`
+                `<option value="${ws.id}" ${ws.id === currentWorkspaceId ? 'selected' : ''}>${escapeHtml(ws.name)}</option>`
             ).join('');
         }
 
@@ -1845,11 +1855,11 @@ result = process_data([1, -2, 3, 4, -5])`,
 
             chatList.innerHTML = conversationHistory.slice(-20).reverse().map((msg, index) => {
                 const actualIndex = conversationHistory.length - 1 - index;
-                const preview = msg.content.substring(0, 80);
+                const preview = escapeHtml(msg.content.substring(0, 80));
                 const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
                 return `
-                    <div class="chat-history-item ${msg.role}" onclick="focusChatFromHistory(${actualIndex})">
+                    <div class="chat-history-item ${escapeHtml(msg.role)}" onclick="focusChatFromHistory(${actualIndex})">
                         <div class="chat-item-header">
                             <span class="chat-item-role">${msg.role === 'user' ? 'You' : 'AI'}</span>
                             <span class="chat-item-time">${time}</span>
@@ -1884,7 +1894,7 @@ result = process_data([1, -2, 3, 4, -5])`,
                 <div class="workspace-item ${ws.id === currentWorkspaceId ? 'active' : ''}" onclick="switchWorkspace(${ws.id})">
                     <span class="workspace-icon">📁</span>
                     <div class="workspace-info">
-                        <div class="workspace-name">${ws.name}</div>
+                        <div class="workspace-name">${escapeHtml(ws.name)}</div>
                         <div class="workspace-meta">${ws.codeBlocks?.length || 0} blocks</div>
                     </div>
                     <div class="workspace-actions">
@@ -1947,13 +1957,13 @@ result = process_data([1, -2, 3, 4, -5])`,
                 .slice(0, 10);
 
             recentList.innerHTML = recentBlocks.map(block => {
-                const codePreview = block.code.split('\n')[0].substring(0, 40);
+                const codePreview = escapeHtml(block.code.split('\n')[0].substring(0, 40));
 
                 return `
                     <div class="recent-block-item" onclick="focusBlockById(${block.id})">
                         <div class="recent-block-header">
-                            <div class="recent-block-title">${block.title}</div>
-                            <div class="recent-block-lang">${block.language}</div>
+                            <div class="recent-block-title">${escapeHtml(block.title)}</div>
+                            <div class="recent-block-lang">${escapeHtml(block.language)}</div>
                         </div>
                         <div class="recent-block-preview">${codePreview}${block.code.length > 40 ? '...' : ''}</div>
                     </div>
@@ -2001,14 +2011,14 @@ result = process_data([1, -2, 3, 4, -5])`,
 
             const tagsHtml = block.tags.length > 0 ? `
                 <div class="code-tags">
-                    ${block.tags.map(tag => `<span class="code-tag" onclick="filterByTag('${tag}')">#${tag}</span>`).join('')}
+                    ${block.tags.map(tag => `<span class="code-tag" onclick="filterByTag('${escapeHtml(tag).replace(/'/g, "\\'")}')">#${escapeHtml(tag)}</span>`).join('')}
                 </div>
             ` : '';
 
             div.innerHTML = `
                 <div class="code-header">
-                    <div class="code-title">${block.title}</div>
-                    <div class="code-lang">${block.language}</div>
+                    <div class="code-title">${escapeHtml(block.title)}</div>
+                    <div class="code-lang">${escapeHtml(block.language)}</div>
                 </div>
                 <div class="code-content">${highlighted}</div>
                 ${tagsHtml}
@@ -2026,10 +2036,11 @@ result = process_data([1, -2, 3, 4, -5])`,
         }
 
         function highlightSyntax(code) {
-            // Simple syntax highlighting
-            return code
+            // Escape HTML first to prevent XSS, then apply syntax highlighting
+            const escaped = escapeHtml(code);
+            return escaped
                 .replace(/\b(function|const|let|var|if|else|for|while|return|import|from|class|def|using|operation|namespace)\b/g, '<span class="keyword">$1</span>')
-                .replace(/("[^"]*"|'[^']*')/g, '<span class="string">$1</span>')
+                .replace(/(&quot;[^&]*&quot;|&#39;[^&]*&#39;|"[^"]*"|'[^']*')/g, '<span class="string">$1</span>')
                 .replace(/(\/\/.*$)/gm, '<span class="comment">$1</span>')
                 .replace(/\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/g, '<span class="function">$1</span>(');
         }
@@ -2418,14 +2429,14 @@ result = process_data([1, -2, 3, 4, -5])`,
 
             try {
                 // Call local Claude Code server
-                const response = await fetch("http://localhost:3000/api/chat", {
+                const response = await fetch("/api/chat", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
                         message: fullMessage,
-                        sessionId: currentWorkspace,
+                        sessionId: currentWorkspaceId,
                         conversationHistory: conversationHistory
                     })
                 });
@@ -2475,8 +2486,8 @@ result = process_data([1, -2, 3, 4, -5])`,
 
             const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-            // Simple markdown-like formatting
-            let formattedContent = content
+            // Escape HTML first, then apply markdown-like formatting
+            let formattedContent = escapeHtml(content)
                 .replace(/`([^`]+)`/g, '<code>$1</code>')
                 .replace(/\n/g, '<br>');
 
